@@ -16,10 +16,10 @@ read_verilog ../design/corea.v -verbose
 ## Elaborate the design
 set_current_design corea
 
-# set the design level to either chip, physical_block or sub_block
-# chip - Design top module  is at chip level 
-# physical block - Design top module  is at block level -> It is considered as a block for both logical - DFT and PD
-# Sub block - Design top module  is at block level -> It is considered as a block only logical - DFT and not by PD team.
+## set the design level to either chip, physical_block or sub_block
+## chip - Design top module  is at chip level 
+## physical block - Design top module  is at block level -> It is considered as a block for both logical - DFT and PD
+## Sub block - Design top module  is at block level -> It is considered as a block only logical - DFT and not by PD team.
 set_design_level physical_block
 
 ## declare the clocks and constraints 
