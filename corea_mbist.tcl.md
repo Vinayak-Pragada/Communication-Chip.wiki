@@ -1,10 +1,4 @@
-#//	
-#//	 ---  |   |     /\       ----   ----               /|
-#//	|   | |   |    /  \    |      |                   / |          
-#//	|_ _| |- -|   /    \    ----  |----   ========      |
-#//	|     |   |  /------\       | |       ========      |          
-##//	|     |   | /        \  ----   ----               __|__
-
+`_**PHASE 1**_`
 
 ### context "dft rtl" tells the tool to enter into RTL insertion mode, design_id tells to create a seperate directory in tsdb for this particular below insertion steps. -design_id <your custom name for this insertion , for example first_insertion> 
 set_context dft -rtl -design_id first_insr
@@ -36,12 +30,7 @@ report_clocks
 
 set_dft_specification_requirements -memory_test on
 
-#//	
-#//	 ---  |   |     /\       ----   ----            ----
-#//	|   | |   |    /  \    |      |                     |   
-#//	|_ _| |- -|   /    \    ----  |----   ========   __/
-#//	|     |   |  /------\       | |       ========  |       
-#//	|     |   | /        \  ----   ----              ------
+`_**PHASE 2**_`
 
 ## DFT Signals
 #add_dft_signal ltest_en int_mode ext_mode tck_occ_en int_ltest_en ext_ltest_en // should be enabled if we go for wrappers in scan
@@ -49,18 +38,9 @@ add_dft_signal ltest_en
 add_dft_signal scan_en   -source_node scan_en
 add_dft_signal shift_capture_clock -source_node test_clock
 
-
 check_design_rules
 
-
-
-#//	
-#//	 ---  |   |     /\       ----   ----            ----
-#//	|   | |   |    /  \    |      |                     |   
-#//	|_ _| |- -|   /    \    ----  |----   ========   __/
-#//	|     |   |  /------\       | |       ========     \      
-#//	|     |   | /        \  ----   ----             ____|
-
+`_**PHASE 3**_`
 
 ##create a template of the settings for MBIST / JTAG insertion - which can be editable. 
 create_dft_specification
@@ -70,19 +50,10 @@ report_config_data
 ### This command will start inserting the mbist/sib network logic ( hardware implementation)
 process_dft_specification
 
-
 ## Till above command, tool will be in insertion state, giving below command will make the tool to shift to setup state
 extract_icl ;## This will write out the final ICL file and SDC constraints for the top level design module. 
 
-
-
-
-#//	
-#//	 ---  |   |     /\       ----   ----              /
-#//	|   | |   |    /  \    |      |                  / |      
-#//	|_ _| |- -|   /    \    ----  |----   ========  |__|__
-#//	|     |   |  /------\       | |       ========     |      
-#//	|     |   | /        \  ----   ----                |
+`_**PHASE 4**_`
 
 #create_patterns_spec
 set spec1 [create_patterns_specification]
@@ -96,13 +67,7 @@ process_patterns_specification
 ## This command will prepare the RTL file list to be read in synthesis tool ( DC supportive)
 write_design_import_script -use_relative_path_to . -replace
 
-#//	
-#//	 ---  |   |     /\       ----   ----             ---- 
-#//	|   | |   |    /  \    |      |                 |       
-#//	|_ _| |- -|   /    \    ----  |----   ========  |___
-#//	|     |   |  /------\       | |       ========      |      
-#//	|     |   | /        \  ----   ----             ____|
-
+`_**PHASE 5**_`
 
 ## We can invoke the simuation tool via mentor tessent inorder to perform simulations in same shell/session.
 
